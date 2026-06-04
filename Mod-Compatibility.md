@@ -27,6 +27,7 @@ These mods were decompiled and their Harmony patches cross-referenced against al
 | Carry On | 780K | `EntitySeat.onControls` | ❌ None |
 | Primitive Survival | 805K | 1 patch (block methods) | ❌ None |
 | Pet AI | 408K | Entity grow/multiply/nametag behaviors | ❌ None |
+| VSVillage | 53K | Custom AI tasks (villager work/pathfinding) | ✅ Tested (v1.1.13) |
 | Hydrate or Diedrate | 171K | 25+ patches (food, thirst, temperature) | ❌ None |
 | Toolsmith | 135K | 11 patches (CollectibleObject methods) | ❌ None |
 | Rivers | 299K | 10 patches (worldgen, chunk tesselation, water physics) | ❌ None |

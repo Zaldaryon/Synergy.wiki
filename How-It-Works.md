@@ -18,6 +18,8 @@ The biggest single optimization. Vanilla ticks every loaded entity every server 
 
 Sleeping entities still run whitelisted behaviors — breathe, health, despawn, decay, grow, multiply, harvestable — so animals grow, breed, and despawn correctly. Calendar-based behaviors catch up automatically via `Calendar.TotalHours`. Entities in lava, on fire, or in water always get full ticks (prevents drowning in ponds while sleeping).
 
+For entities with AI (`taskai` behavior), sleeping entities continue running their currently active AI tasks via `ProcessRunningTasks` — only new task evaluation (`StartNewTasks`) is skipped. This means a villager mid-walk to their workstation will keep walking, and their internal timers (stuck detection, task timeouts) stay coherent. No new tasks can start while sleeping, so entities won't pick up wander or other low-priority tasks during sleep. This matches Paper MC's `inactive-goal-selector-disable` pattern and provides automatic compatibility with all mods using custom `AiTaskBase` subclasses (VSVillage, PrimitiveSurvival, etc.).
+
 Entity types listed in `ActivationRangeExcludedEntities` (default: `["smoke"]`) always get full ticks regardless of distance. This prevents lifecycle-dependent mod entities (like Real Smoke) from accumulating when their `OnGameTick` dissipation logic is skipped.
 
 This is the same approach used by Paper/Spigot's Entity Activation Range for Minecraft, which is the single most impactful server optimization in that ecosystem.
