@@ -8,7 +8,7 @@
 
 That's it. All 15 optimizations are enabled by default and there's nothing to configure unless you want to.
 
-Synergy works as server-only, client-only, or with both sides installed. Clients don't need it — but installing on both sides enables delta position encoding (~50-60% bandwidth reduction).
+Synergy works as server-only, client-only, or with both sides installed. Clients don't need it, but installing on both sides enables delta position encoding (~50-60% bandwidth reduction).
 
 ## Verifying it loaded
 
@@ -18,12 +18,12 @@ After starting the server, check the log for:
 [Synergy] Server-side loaded (14 optimizations active)
 ```
 
-If you see `14 optimizations active`, everything is working. If the number is lower, some optimizations couldn't be applied — the log will tell you which ones and why. The server runs fine either way.
+If you see `14 optimizations active`, everything is working. If the number is lower, some optimizations couldn't be applied. The log will tell you which ones and why. The server runs fine either way.
 
 You might also see:
 
 ```
-[Synergy] Skipping patch on TickEntities — transpiler conflict with: com.zaldaryon.tungsten
+[Synergy] Skipping patch on TickEntities: transpiler conflict with: com.zaldaryon.tungsten
 ```
 
 This is normal if you're running Tungsten alongside Synergy. It means Synergy detected that Tungsten already patches that method and gracefully skipped its own patch.
@@ -118,9 +118,9 @@ All changes require a server restart.
 
 The `EntityActivationRangeBlocks` setting controls how far from any player an entity must be before it enters "sleep" mode. The default of 48 blocks is a good balance.
 
-- **32** — Aggressive. Good for very busy servers (30+ players).
-- **48** — Default. Good balance for most servers.
-- **64** — Conservative. Entities stay active further out.
+- **32**: Aggressive. Good for very busy servers (30+ players).
+- **48**: Default. Good balance for most servers.
+- **64**: Conservative. Entities stay active further out.
 
 Sleeping entities still run whitelisted behaviors (breathe, health, despawn, grow, multiply, harvestable), so animals still grow, breed, and despawn correctly. Entities in lava, on fire, or in water always get full ticks regardless of distance.
 
@@ -134,7 +134,7 @@ When Synergy is installed on both client and server:
 3. Server sends delta-encoded positions via a mod UDP channel
 4. Client reconstructs absolute positions from baselines + deltas
 
-This reduces entity position bandwidth by ~50-60%. Vanilla clients connected to a Synergy server receive unchanged packets — no compatibility issues.
+This reduces entity position bandwidth by ~50-60%. Vanilla clients connected to a Synergy server receive unchanged packets; no compatibility issues.
 
 ## Compatibility
 
@@ -206,8 +206,8 @@ Counters start collecting. Auto-dumps to server log every 5 minutes. To see resu
 | sendfrequency | bandwidth saved % | 20-30% |
 | pathfindingpool | reuse rate | 100% |
 | inventoryscan | skipped % | 95-100% |
-| collisionfastpath | fast-pathed % | 0% (normal — gravity) |
-| networkflush | in singleplayer | 0 (expected — DummyConnection) |
+| collisionfastpath | fast-pathed % | 0% (normal, gravity) |
+| networkflush | in singleplayer | 0 (expected, DummyConnection) |
 
 ### Circuit breaker status
 

@@ -1,10 +1,10 @@
 # Mod Compatibility
 
-Synergy v1.0.0 has been tested against the **200 most popular mods** on the Vintage Story ModDB (120+ decompiled, all Harmony patches cross-referenced). All patches include automatic conflict detection — if another mod patches the same method, Synergy auto-disables that specific optimization and logs a warning.
+Synergy v1.0.0 has been tested against the **200 most popular mods** on the Vintage Story ModDB (120+ decompiled, all Harmony patches cross-referenced). All patches include automatic conflict detection. If another mod patches the same method, Synergy auto-disables that specific optimization and logs a warning.
 
 ## Known Conflicts (auto-handled)
 
-These mods patch the same vanilla methods as Synergy. **No action needed** — Synergy detects them and auto-disables the conflicting optimization.
+These mods patch the same vanilla methods as Synergy. **No action needed**. Synergy detects them and auto-disables the conflicting optimization.
 
 | Mod | Downloads | Conflict | Synergy Action | Tested Version |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ These mods were decompiled and their Harmony patches cross-referenced against al
 Before applying each Harmony patch, Synergy calls `Harmony.GetPatchInfo()` to check if any other mod has already patched the same method. If a foreign **transpiler or prefix** is found, Synergy auto-disables that optimization and logs a warning:
 
 ```
-[Synergy] Skipping patch on TickEntities — transpiler conflict with: com.zaldaryon.tungsten
+[Synergy] Skipping patch on TickEntities: transpiler conflict with: com.zaldaryon.tungsten
 ```
 
 This means Synergy is compatible with **any mod**, even ones not listed here. If a future mod patches the same method, Synergy will detect it and yield gracefully.

@@ -2,7 +2,7 @@
 
 Coordinated server-side performance and fluidity optimizations for Vintage Story. Reduces TPS overhead, bandwidth usage, and GC pressure while improving multiplayer smoothness.
 
-**Current version: v1.1.14** — For Vintage Story 1.22.0+
+**Current version: v1.1.14** | Vintage Story 1.22.0+
 
 ## What it does
 - Entity activation range (skip ticking distant entities)
@@ -23,10 +23,10 @@ Coordinated server-side performance and fluidity optimizations for Vintage Story
 15 optimizations + 1 runtime tuning feature, all individually toggleable. Auto-disables on Harmony conflict. Admin command: `/synergy`
 
 ## Pages
-- [Usage Guide](Usage-Guide) — Installation, commands, configuration, and troubleshooting
-- [How It Works](How-It-Works) — What Synergy actually does under the hood
-- [Mod Compatibility](Mod-Compatibility) — 200+ mods tested, known conflicts, detection system
+- [Usage Guide](Usage-Guide): Installation, commands, configuration, and troubleshooting
+- [How It Works](How-It-Works): What Synergy does under the hood
+- [Mod Compatibility](Mod-Compatibility): 200+ mods tested, known conflicts, detection system
 
 ## Related mods
-- [OptiTime](https://github.com/Zaldaryon/OptiTime) — Client-side performance optimizations
-- [Tungsten](https://github.com/Zaldaryon/Tungsten) — Server-side allocation reduction
+- [OptiTime](https://github.com/Zaldaryon/OptiTime): Client-side performance optimizations
+- [Tungsten](https://github.com/Zaldaryon/Tungsten): Server-side allocation reduction
