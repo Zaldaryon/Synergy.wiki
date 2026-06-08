@@ -149,7 +149,7 @@ Requires both client and server to have Synergy installed. Vanilla clients recei
 
 Server-client handshake via mod TCP channel identifies delta-capable clients. For Synergy clients: sends baseline-relative delta-encoded positions via mod UDP channel using ZigZag + varint encoding. Walking entity delta ≈ 5 bytes vs 11 bytes absolute position.
 
-Baseline resets every ~1s matching vanilla's `forceUpdate` cadence. Packet loss behavior identical to vanilla.
+Baseline resets are staggered per-entity across a ~1s window, matching vanilla's `forceUpdate` cadence without synchronized spikes. A per-client send budget caps absolute packets per tick to prevent UDP overload at high entity density. Packet loss behavior identical to vanilla.
 
 **Saves:** ~50-60% bandwidth reduction on entity position packets for Synergy clients.
 
