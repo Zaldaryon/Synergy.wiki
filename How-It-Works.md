@@ -50,6 +50,8 @@ This follows the industry-standard pattern used by Netty's `FlushConsolidationHa
 
 Vanilla's `tryTickBlock` calls `atPos.Copy()` for every block that needs ticking, allocating a new `BlockPos` on the heap. Synergy pools 512 `BlockPos` objects per thread via `[ThreadStatic]` arrays, reusing them each tick cycle. Falls back to `Copy()` when pool is exhausted.
 
+Ticks that carry extra data (e.g. soil grass growth) use `atPos.Copy()` instead of the pool, since the position must remain stable until the main thread consumes it. The `BlockPosWithExtraObject` wrapper is created via a cached `ConstructorInfo` resolved at startup.
+
 **Saves:** ~16 MB/s Gen0 GC pressure eliminated from block ticking.
 
 #### 5. Inventory Dirty Scan
