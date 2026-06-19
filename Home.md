@@ -2,7 +2,7 @@
 
 Coordinated server-side performance and fluidity optimizations for Vintage Story. Reduces TPS overhead, bandwidth usage, and GC pressure while improving multiplayer smoothness.
 
-**Current version: v1.1.18** | Vintage Story 1.22.0+
+**Current version: v1.1.19** | Vintage Story 1.22.0+
 
 ## What it does
 - Entity activation range (skip ticking distant entities)
