@@ -16,6 +16,8 @@ Synergy identifies these inefficiencies and eliminates the wasted work while pre
 
 The biggest single optimization. Vanilla ticks every loaded entity every server tick (50Hz), regardless of distance to players. Synergy skips `OnGameTick` for entities beyond 48 blocks of any player.
 
+**Load-adaptive range (v1.1.20):** When the previous tick exceeds 200ms, Synergy proportionally shrinks the activation range down to a floor of 16 blocks. This creates automatic back-pressure: overloaded servers tick fewer entities, recover within 2-3 ticks instead of staying overloaded for minutes. After autosaves, the range is halved for 3 ticks to smooth the post-save entity burst. Configurable via `AdaptiveRangeEnabled`, `AdaptiveRangeMinBlocks`, and `AdaptiveRangeThresholdMs`.
+
 Sleeping entities still run whitelisted behaviors: breathe, health, despawn, decay, grow, multiply, harvestable, so animals grow, breed, and despawn correctly. Calendar-based behaviors catch up automatically via `Calendar.TotalHours`. Entities in lava, on fire, or in water always get full ticks (prevents drowning in ponds while sleeping).
 
 For entities with AI (`taskai` behavior), sleeping entities continue running their currently active AI tasks via `ProcessRunningTasks`; only new task evaluation (`StartNewTasks`) is skipped. This means a villager mid-walk to their workstation will keep walking, and their internal timers (stuck detection, task timeouts) stay coherent. No new tasks can start while sleeping, so entities won't pick up wander or other low-priority tasks during sleep. This matches Paper MC's `inactive-goal-selector-disable` pattern and provides automatic compatibility with all mods using custom `AiTaskBase` subclasses (VSVillage, PrimitiveSurvival, etc.).
@@ -106,6 +108,8 @@ Vanilla evaluates `StartNewTasks` every tick for every entity's AI task manager.
 - 100+ blocks: every 20th tick (cap)
 
 `ProcessRunningTasks` always runs every tick; entities never freeze mid-action. Entities in combat or fleeing always get full-rate AI. Entity ID offset distributes load across tick slots to prevent thundering herd spikes.
+
+Under server overload (tick > 200ms), the DEAR divisor scales down proportionally, throttling AI evaluation more aggressively for all entities within activation range.
 
 Based on Airplane DEAR, Pufferfish DAB, and Game AI Pro Ch.14 "LOD Trader".
 
