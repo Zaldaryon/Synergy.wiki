@@ -111,6 +111,8 @@ Vanilla evaluates `StartNewTasks` every tick for every entity's AI task manager.
 
 Under server overload (tick > 200ms), the DEAR divisor scales down proportionally, throttling AI evaluation more aggressively for all entities within activation range.
 
+**Always-full-rate tasks (v1.1.21):** Some behavior must never wait for the next throttled tick, so it bypasses the throttle regardless of distance. Animals that still need to eat to be able to breed get full-rate AI, so feeding, breeding, and domestication generation progress are never delayed. Survival tasks (a land animal escaping water, an aquatic creature stranded on land) and social tasks (owned pets answering their owner, herd animals staying together) also stay full-rate, since their urgency does not depend on how far a player is.
+
 Based on Airplane DEAR, Pufferfish DAB, and Game AI Pro Ch.14 "LOD Trader".
 
 **Saves:** ~2-5% TPS with activation range active. ~8-12% standalone.
