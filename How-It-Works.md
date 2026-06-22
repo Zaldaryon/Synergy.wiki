@@ -161,6 +161,8 @@ Baseline resets are staggered per-entity across a ~1s window, matching vanilla's
 
 **Saves:** ~50-60% bandwidth reduction on entity position packets for Synergy clients.
 
+EntityItem (dropped items) is excluded from delta encoding and always uses the vanilla absolute path. The integer quantization in delta encoding can introduce sub-pixel Y offsets that interfere with the client-side collision detection the renderer uses to stop item rotation. Items are cheap, short-lived, and gain no meaningful compression from delta encoding. EntityItem is also excluded from distance-based send frequency throttling and collision fast-path for the same reason.
+
 ### Runtime Tuning (1)
 
 #### GC Diagnostics
