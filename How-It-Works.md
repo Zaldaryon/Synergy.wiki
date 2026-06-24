@@ -155,9 +155,11 @@ Vanilla processes ALL entities in one tick on login/teleport (100-500ms freeze).
 
 Requires both client and server to have Synergy installed. Vanilla clients receive unchanged packets.
 
-Server-client handshake via mod TCP channel identifies delta-capable clients. For Synergy clients: sends baseline-relative delta-encoded positions via mod UDP channel using ZigZag + varint encoding. Walking entity delta ≈ 5 bytes vs 11 bytes absolute position.
+Server-client handshake via mod TCP channel identifies delta-capable clients. For Synergy clients: sends baseline-relative delta-encoded positions via mod UDP channel using ZigZag + varint encoding. Walking entity delta is 5 bytes vs 11 bytes absolute position.
 
-Baseline resets are staggered per-entity across a ~1s window, matching vanilla's `forceUpdate` cadence without synchronized spikes. A per-client send budget caps absolute packets per tick to prevent UDP overload at high entity density. Packet loss behavior identical to vanilla.
+**Ack-based protocol (v1.1.22+):** Uses the Quake 3 / Source / Gaffer model. The server encodes each entity against the last client-acked value. It keeps a ring of un-acked sends per entity and resends until the client acknowledges. A lost UDP packet costs at most one frame of latency, never a permanent desync. The client sends a cumulative ack every ~100ms. The ack only advances when all entries in a decoded batch are safe to acknowledge (missing entity or missing baseline blocks the ack, forcing server resend).
+
+**v1.1.23 fix:** The client no longer advances the cumulative ack when any entity in the batch could not be applied. Previously, a batch with one missing-entity entry would still advance the ack, causing the server to believe the client had a position it never received. Stationary mobs after packet loss could appear at stale positions (inside walls, wrong location) with no recovery path.
 
 **Saves:** ~50-60% bandwidth reduction on entity position packets for Synergy clients.
 
