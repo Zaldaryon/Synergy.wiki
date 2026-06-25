@@ -157,9 +157,11 @@ Requires both client and server to have Synergy installed. Vanilla clients recei
 
 Server-client handshake via mod TCP channel identifies delta-capable clients. For Synergy clients: sends baseline-relative delta-encoded positions via mod UDP channel using ZigZag + varint encoding. Walking entity delta is 5 bytes vs 11 bytes absolute position.
 
-**Ack-based protocol (v1.1.22+):** Uses the Quake 3 / Source / Gaffer model. The server encodes each entity against the last client-acked value. It keeps a ring of un-acked sends per entity and resends until the client acknowledges. A lost UDP packet costs at most one frame of latency, never a permanent desync. The client sends a cumulative ack every ~100ms. The ack only advances when all entries in a decoded batch are safe to acknowledge (missing entity or missing baseline blocks the ack, forcing server resend).
+**Ack-based protocol (v1.1.22+):** Uses the Quake 3 / Source / Gaffer model. The server encodes each entity against the last client-acked value. It keeps a ring of un-acked sends per entity and resends until the client acknowledges. A lost UDP packet costs at most one frame of latency, never a permanent desync. The client sends exact datagram generation ACKs every ~100ms. The server only promotes entity baselines that were recorded in a received datagram, so one received datagram can never acknowledge a sibling datagram that was lost.
 
-**v1.1.23 fix:** The client no longer advances the cumulative ack when any entity in the batch could not be applied. Previously, a batch with one missing-entity entry would still advance the ack, causing the server to believe the client had a position it never received. Stationary mobs after packet loss could appear at stale positions (inside walls, wrong location) with no recovery path.
+**v1.1.23 fix:** The client no longer advances the cumulative ack when any entity in the batch could not be applied. Previously, a batch with one missing-entity entry would still advance the ack, causing the server to believe the client had a position it never received.
+
+**v1.1.24 fix:** ACKs are now exact per-datagram. When a snapshot generation is split across multiple UDP datagrams, receiving one datagram no longer acknowledges entities that were in a lost sibling datagram. Each entity track is promoted only when the exact datagram carrying that entity is acknowledged. This fixes hostile mobs rendering at stale positions after burst packet loss.
 
 **Saves:** ~50-60% bandwidth reduction on entity position packets for Synergy clients.
 
