@@ -227,7 +227,7 @@ CircuitBreaker: 1 degraded: NetworkFlush
 ## Troubleshooting
 
 **Server won't start after installing Synergy**
-- Make sure you're running Vintage Story 1.22.0 or newer
+- Make sure you're running Vintage Story 1.22.5 or newer
 - Check that the zip is in the Mods folder, not unzipped
 - Check server logs for `[Synergy]` error messages
 

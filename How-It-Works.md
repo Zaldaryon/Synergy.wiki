@@ -163,6 +163,8 @@ Server-client handshake via mod TCP channel identifies delta-capable clients. Fo
 
 **v1.1.24 fix:** ACKs are now exact per-datagram. When a snapshot generation is split across multiple UDP datagrams, receiving one datagram no longer acknowledges entities that were in a lost sibling datagram. Each entity track is promoted only when the exact datagram carrying that entity is acknowledged. This fixes hostile mobs rendering at stale positions after burst packet loss.
 
+**v1.1.25:** Verified compatible with Vintage Story 1.22.5 and 1.22.6. Every Harmony reflection target used by Synergy was checked against decompiled sources for both versions; no renames, signature changes, or namespace moves were found. Minimum game dependency raised from 1.22.0 to 1.22.5. No behavior changes.
+
 **Saves:** ~50-60% bandwidth reduction on entity position packets for Synergy clients.
 
 EntityItem (dropped items) is excluded from delta encoding and always uses the vanilla absolute path. The integer quantization in delta encoding can introduce sub-pixel Y offsets that interfere with the client-side collision detection the renderer uses to stop item rotation. Items are cheap, short-lived, and gain no meaningful compression from delta encoding. EntityItem is also excluded from distance-based send frequency throttling and collision fast-path for the same reason.
